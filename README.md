@@ -36,9 +36,6 @@ add API_KEY="your_key"
 
 git clone https://github.com/PriyaA431/AI-Testcase-Generator.git
 
-cd backend-
-pip install -r requirements.txt
-
 ## ⚙️ Build Frontend (React → Flask Integration)
 
 After completing frontend development, build the React app so Flask can serve it.
@@ -49,7 +46,8 @@ After completing frontend development, build the React app so Flask can serve it
 ## ▶️ Run the Backend
 
 After building the frontend, start the Flask server:
-'python app.py'
+install all necessary packages: pip install -r requirements.txt
+run this cammand : 'python app.py'
 
 
 ## 📌 Usage Guidelines
