@@ -38,9 +38,9 @@ git clone https://github.com/PriyaA431/AI-Testcase-Generator.git
 
 ## ⚙️ Build Frontend (React → Flask Integration)
 
-install node to your system
-create react app
-run App.jsx file with command **npm run dev**
+ - install node to your system
+ - create react app
+ - run App.jsx file with command **npm run dev**
 After completing frontend development, build the React app so Flask can serve it.
 
 ### 🔹 Build Command
