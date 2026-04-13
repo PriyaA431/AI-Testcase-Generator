@@ -59,8 +59,7 @@ def generate_test_cases_for_code(code):
             try:
                 response = client.models.generate_content(
                     model="gemini-2.5-flash",
-                    contents=f"Analyze the following code and generate high-quality, clean, well-formatted test cases.\n{code}"
-                )
+                    contents=f"""Generate high-quality, clean, and well-formatted test cases for the following code. strictly no explanation\n{code}""")
                 return response.text if hasattr(response, "text") else "No response"
 
             except Exception as e:

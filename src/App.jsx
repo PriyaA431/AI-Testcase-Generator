@@ -15,6 +15,21 @@ function App() {
 
   const handleSnippetChange = (e) => setCodeSnippet(e.target.value);
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const start = e.target.selectionStart;
+      const end = e.target.selectionEnd;
+      const newCode = codeSnippet.substring(0, start) + '\t' + codeSnippet.substring(end);
+      setCodeSnippet(newCode);
+
+      // Set cursor position after the inserted tab
+      setTimeout(() => {
+      e.target.selectionStart = e.target.selectionEnd = start + 1;
+    }, 0);
+}
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     const acceptedTypes = ['js', 'py', 'java', 'cs'];
@@ -35,6 +50,7 @@ function App() {
     e.preventDefault();
 
     if (codeSnippet.trim() && selectedFile) {
+      setOutput('');
       return setError('Provide either snippet OR file, not both.');
     }
 
@@ -59,10 +75,17 @@ function App() {
       if (!response.ok) throw new Error(response.statusText);
 
       const result = await response.json();
-      setOutput(result.test_cases || result.error);
+      if (result.error) {
+        setError(result.error);  
+        setOutput('');            
+      } else {
+        setOutput(result.test_cases);
+        setError('');
+      }
     } catch (err) {
       console.error(err);
-      setOutput('Error generating test cases.');
+      setError('Error generating test cases');
+      setOutput('');
     } finally {
       setLoading(false);
     }
@@ -111,6 +134,7 @@ function App() {
             <textarea
               value={codeSnippet}
               onChange={handleSnippetChange}
+              onKeyDown={handleKeyDown}
               disabled={!!selectedFile}
               placeholder="// Paste your code here..."
             />
@@ -134,15 +158,11 @@ function App() {
                   <pre>{output}</pre>
                 </div>
               ) : (
-                <div className="output-empty">
-                </div>
-              )}
+                  !error && (
+                    <div className="output-empty">
+                    </div>)
+                  )}
             </div>
-            {error && (
-              <div className="error">
-                {error}
-              </div>
-            )}
           </div>
 
         </div>
